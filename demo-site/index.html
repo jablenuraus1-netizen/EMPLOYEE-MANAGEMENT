@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TempoDesk — Workforce Demo</title>
+<meta name="description" content="TempoDesk static product demo — studio time tracking and workforce dashboard.">
+<style>
+:root{color-scheme:light;--bg:#f5f6fa;--panel:#fff;--text:#171b2a;--muted:#737b8e;--line:#e7e9f0;--accent:#5148e5;--teal:#0d9488;--shadow:0 8px 28px #18203a0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:var(--panel);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:17px;padding:0 10px 30px}.mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:white;display:grid;place-items:center;font-size:20px}.sub{font-size:11px;color:var(--muted);font-weight:500}.group{margin:14px 0 7px 10px;color:#9299a8;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;color:#626b7d;margin:2px 0}.nav.active{background:#efefff;color:var(--accent);font-weight:700}.nav span:first-child{width:19px;text-align:center}.sidefoot{margin-top:auto;padding:15px 10px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#e0e7ff;color:#4338ca;display:grid;place-items:center;font-weight:700}.main{min-width:0}.top{height:70px;background:#ffffffd9;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;backdrop-filter:blur(12px)}.top h1{font-size:17px;margin:0}.actions{display:flex;gap:10px;align-items:center}.search{border:1px solid var(--line);background:#fafbfc;border-radius:9px;padding:9px 13px;color:#9299a8;min-width:210px}.btn{border:0;border-radius:9px;background:var(--accent);color:#fff;padding:10px 15px;font-weight:650}.content{padding:30px;max-width:1500px;margin:auto}.eyebrow{color:var(--muted);font-size:12px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:23px}.heading h2{font-size:25px;letter-spacing:-.7px;margin:4px 0}.heading p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:19px}.metric-label{color:var(--muted);font-size:12px}.metric{font-size:28px;font-weight:760;letter-spacing:-1px;margin:8px 0}.delta{font-size:11px;color:var(--teal)}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:16px;margin-top:16px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.cardhead h3{margin:0;font-size:14px}.muted{color:var(--muted);font-size:12px}.chart{height:205px;display:flex;align-items:end;gap:13px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.barcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}.bar{width:min(35px,75%);border-radius:7px 7px 2px 2px;background:#a5a1f5}.bar.teal{background:#4cc9b7}.bar.gold{background:#f4c66c}.day{font-size:10px;color:var(--muted)}.project{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #f0f1f5}.project:last-child{border:0}.dot{width:9px;height:9px;border-radius:3px;background:#8179ed}.project strong{font-size:12px}.project small{display:block;color:var(--muted);font-size:10px}.hours{margin-left:auto;font-size:12px;font-weight:700}.table{width:100%;border-collapse:collapse;margin-top:5px}.table th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:10px;border-bottom:1px solid var(--line)}.table td{padding:12px 10px;border-bottom:1px solid #f0f1f5;font-size:12px}.status{padding:4px 8px;border-radius:20px;background:#e7f8f3;color:#0b8a70;font-size:10px;font-weight:700}.notice{margin-top:18px;padding:11px 14px;background:#f0efff;border:1px solid #e1dfff;color:#5148b8;border-radius:10px;font-size:11px}.mobile{display:none}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:700px){.app{grid-template-columns:1fr}.side{display:none}.top{padding:0 16px}.search{display:none}.content{padding:20px 14px}.heading{align-items:start;gap:12px;flex-direction:column}.grid{gap:10px}.card{padding:15px}.metric{font-size:23px}.layout{gap:10px}.mobile{display:inline}.top h1{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="brand"><div class="mark">◷</div><div>TempoDesk<div class="sub">STUDIO WORKSPACE</div></div></div>
+<div class="group">Track</div><div class="nav active"><span>▦</span>Dashboard</div><div class="nav"><span>◷</span>Timer &amp; Log</div><div class="nav"><span>▤</span>Timesheets</div>
+<div class="group">Manage</div><div class="nav"><span>◈</span>Projects</div><div class="nav"><span>♧</span>Clients</div><div class="nav"><span>♙</span>Team</div><div class="nav"><span>▦</span>Schedule</div>
+<div class="group">Insights</div><div class="nav"><span>◫</span>Analytics</div><div class="nav"><span>▧</span>Invoices</div><div class="nav"><span>⚙</span>Settings</div>
+<div class="sidefoot"><div class="avatar">ML</div><div><strong>Maya Lin</strong><div class="sub">Managing Partner · Demo</div></div></div>
+</aside>
+<main class="main">
+<header class="top"><div style="display:flex;align-items:center;gap:12px"><span class="mobile">☰</span><h1>Dashboard</h1></div><div class="actions"><div class="search">⌕ &nbsp; Search studio... &nbsp; Ctrl K</div><button class="btn" onclick="alert('This is a static preview. Connect the Node.js backend to enable live actions.')">＋ New</button></div></header>
+<section class="content">
+<div class="heading"><div><div class="eyebrow">MONDAY, DECEMBER 28, 2026</div><h2>Good morning, Maya <span style="font-size:22px">✦</span></h2><p>Here’s what’s happening across your studio today.</p></div><div class="eyebrow">DEMO WORKSPACE · SAMPLE DATA</div></div>
+<div class="grid">
+<div class="card"><div class="metric-label">Hours this week</div><div class="metric">128.5h</div><div class="delta">↗ 12.8% vs last week</div></div>
+<div class="card"><div class="metric-label">Billable utilization</div><div class="metric">84.2%</div><div class="delta">↗ 4.6% vs last week</div></div>
+<div class="card"><div class="metric-label">Active projects</div><div class="metric">12</div><div class="delta">3 approaching deadline</div></div>
+<div class="card"><div class="metric-label">Unbilled revenue</div><div class="metric">$18,420</div><div class="delta">Across 8 open invoices</div></div>
+</div>
+<div class="layout">
+<div class="card"><div class="cardhead"><h3>Hours overview</h3><span class="muted">Last 7 days · Sample</span></div><div class="chart">
+<div class="barcol"><div class="bar" style="height:48%"></div><span class="day">MON</span></div><div class="barcol"><div class="bar teal" style="height:76%"></div><span class="day">TUE</span></div><div class="barcol"><div class="bar" style="height:58%"></div><span class="day">WED</span></div><div class="barcol"><div class="bar gold" style="height:88%"></div><span class="day">THU</span></div><div class="barcol"><div class="bar teal" style="height:69%"></div><span class="day">FRI</span></div><div class="barcol"><div class="bar" style="height:42%"></div><span class="day">SAT</span></div><div class="barcol"><div class="bar teal" style="height:61%"></div><span class="day">SUN</span></div>
+</div><div style="display:flex;justify-content:space-between;margin-top:15px"><span class="muted">Total tracked</span><strong>128h 30m</strong></div></div>
+<div class="card"><div class="cardhead"><h3>Active projects</h3><span class="muted">View all →</span></div>
+<div class="project"><i class="dot"></i><div><strong>Northstar Rebrand</strong><small>Brand &amp; Identity</small></div><span class="hours">32.5h</span></div>
+<div class="project"><i class="dot" style="background:#28b7a5"></i><div><strong>Atlas Commerce</strong><small>Web Development</small></div><span class="hours">24h</span></div>
+<div class="project"><i class="dot" style="background:#e6ad4d"></i><div><strong>Meridian Campaign</strong><small>Marketing</small></div><span class="hours">18.5h</span></div>
+<div class="project"><i class="dot" style="background:#e17c9b"></i><div><strong>Studio Website</strong><small>Product Design</small></div><span class="hours">12h</span></div>
+</div>
+</div>
+<div class="card" style="margin-top:16px"><div class="cardhead"><h3>Team activity</h3><span class="muted">Today · Example records</span></div>
+<table class="table"><thead><tr><th>Team member</th><th>Project</th><th>Hours</th><th>Status</th></tr></thead><tbody>
+<tr><td><strong>Maya Lin</strong></td><td>Northstar Rebrand</td><td>6h 20m</td><td><span class="status">On track</span></td></tr>
+<tr><td><strong>Jordan Lee</strong></td><td>Atlas Commerce</td><td>5h 45m</td><td><span class="status">On track</span></td></tr>
+<tr><td><strong>Sam Rivera</strong></td><td>Meridian Campaign</td><td>4h 10m</td><td><span class="status">On track</span></td></tr>
+<tr><td><strong>Alex Morgan</strong></td><td>Studio Website</td><td>3h 55m</td><td><span class="status">On track</span></td></tr>
+</tbody></table></div>
+<div class="notice"><strong>Static demo preview.</strong> This page demonstrates the interface with sample data only. Login, database, live timers, and save/edit actions require the Node.js backend and are not connected on GitHub Pages.</div>
+</section></main></div>
+</body></html>
