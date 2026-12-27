@@ -6,14 +6,9 @@ A full-stack, zero-build studio time-tracking and workforce dashboard built with
 
 ---
 
-## Demo Login
+## Public Demo Mode
 
-The database auto-seeds on first `npm start` with realistic studio data (**Northlight Studio**) dynamically anchored to today's date:
-
-- **Email:** `admin@tempodesk.demo`
-- **Password:** `StudioDemo2026!`
-
-You can also click **Fill demo** on the sign-in screen or register a new account.
+The deployed demo opens directly into the shared workspace without a sign-in screen. Anyone with the public URL can view and modify its demo data. Render Free uses ephemeral storage, so database contents may reset after restarts, spin-downs, or redeployments.
 
 ---
 
