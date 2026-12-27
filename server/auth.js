@@ -105,10 +105,23 @@ router.get('/csrf', (req, res) => {
 
 // GET /api/auth/me — restore authenticated user & CSRF token
 router.get('/me', (req, res) => {
-  const csrfToken = ensureCsrfToken(req);
+  // Public demo mode: automatically use the seeded workspace admin.
+  // This removes the sign-in gate; anyone who can reach this deployment
+  // can access and modify the shared demo workspace.
   if (!req.session || !req.session.userId) {
-    return res.json({ user: null, csrfToken });
+    const demoUser = db.prepare(`
+      SELECT id, workspace_id, email, name, role, title, avatar_initials, avatar_color, theme, created_at
+      FROM users
+      ORDER BY id ASC
+      LIMIT 1
+    `).get();
+    if (!demoUser) {
+      return res.status(503).json({ error: 'Workspace is not initialized.' });
+    }
+    req.session.userId = demoUser.id;
   }
+
+  const csrfToken = ensureCsrfToken(req);
   const user = db.prepare(`
     SELECT id, workspace_id, email, name, role, title, avatar_initials, avatar_color, theme, created_at
     FROM users
@@ -116,7 +129,7 @@ router.get('/me', (req, res) => {
   `).get(req.session.userId);
 
   if (!user) {
-    return res.json({ user: null, csrfToken });
+    return res.status(503).json({ error: 'Workspace user is unavailable.' });
   }
   const workspace = db.prepare('SELECT * FROM workspace WHERE id = ?').get(user.workspace_id);
   return res.json({ user: publicUser(user), workspace, csrfToken });
