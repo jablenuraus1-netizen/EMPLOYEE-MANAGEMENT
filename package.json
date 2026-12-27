@@ -1,0 +1,23 @@
+{
+  "name": "tempodesk",
+  "version": "1.0.0",
+  "description": "Full-stack studio time-tracking and workforce dashboard built with Node.js, Express 4, built-in node:sqlite, and vanilla HTML/CSS/JS.",
+  "main": "server/index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "seed:reset": "node server/seed.js --reset"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

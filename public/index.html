@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempoDesk — Studio Time &amp; Workforce Dashboard</title>
+  <meta name="description" content="Original full-stack studio time tracking, timesheets, projects, team capacity, and workforce analytics dashboard.">
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Authentication Gate (Login / Register) -->
+  <section id="auth-screen" class="auth-screen hidden" aria-label="Authentication">
+    <div class="auth-brand-panel">
+      <div>
+        <div class="row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name" style="color:#fff;font-size:17px;">TempoDesk</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.72);">Studio Time &amp; Workforce OS</div>
+          </div>
+        </div>
+        <h1>Track studio hours, capacity, and billing in one calm workspace.</h1>
+        <p>Live timers, hours that morph cleanly between days, projects, and people, weekly timesheet approvals, and crisp client invoicing — powered by Node.js and built-in SQLite.</p>
+        <!-- Original inline SVG studio dashboard preview illustration -->
+        <svg class="auth-illustration" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TempoDesk workspace preview illustration">
+          <rect x="2" y="2" width="416" height="216" rx="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="22" y="24" width="120" height="12" rx="6" fill="rgba(255,255,255,0.32)"/>
+          <rect x="22" y="44" width="76" height="8" rx="4" fill="rgba(255,255,255,0.18)"/>
+          <rect x="316" y="24" width="82" height="26" rx="13" fill="rgba(45,212,191,0.28)" stroke="rgba(45,212,191,0.6)"/>
+          <circle cx="332" cy="37" r="4" fill="#FB7185"/>
+          <rect x="342" y="33" width="42" height="8" rx="4" fill="#FFFFFF" opacity="0.9"/>
+          <!-- Morphing bars -->
+          <rect x="34" y="138" width="28" height="52" rx="6" fill="#818CF8"/>
+          <rect x="78" y="102" width="28" height="88" rx="6" fill="#2DD4BF"/>
+          <rect x="122" y="118" width="28" height="72" rx="6" fill="#818CF8"/>
+          <rect x="166" y="80" width="28" height="110" rx="6" fill="#2DD4BF"/>
+          <rect x="210" y="96" width="28" height="94" rx="6" fill="#FBBF24"/>
+          <rect x="254" y="128" width="28" height="62" rx="6" fill="#818CF8"/>
+          <rect x="298" y="88" width="28" height="102" rx="6" fill="#2DD4BF"/>
+          <rect x="342" y="112" width="28" height="78" rx="6" fill="#A78BFA"/>
+          <line x1="22" y1="190" x2="398" y2="190" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.65);">
+        Zero external CDNs · Zero build step · Persistent SQLite storage
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <div class="auth-card">
+        <div class="row-between" style="margin-bottom:18px;">
+          <div>
+            <h2 id="auth-heading" style="font-size:22px;letter-spacing:-0.02em;">Sign in to TempoDesk</h2>
+            <p id="auth-sub" class="card-subtitle">Access your studio workspace and live timer.</p>
+          </div>
+          <button id="auth-theme-toggle" class="btn-icon" type="button" aria-label="Toggle color theme" title="Toggle theme"></button>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Authentication mode" style="width:100%;margin-bottom:18px;">
+          <button type="button" id="auth-tab-login" class="seg-btn active" role="tab" aria-selected="true" style="flex:1;">Sign In</button>
+          <button type="button" id="auth-tab-register" class="seg-btn" role="tab" aria-selected="false" style="flex:1;">Create Account</button>
+        </div>
+
+        <form id="auth-form" class="stack" style="gap:14px;" novalidate>
+          <div id="auth-name-wrap" class="field hidden">
+            <label for="auth-name">Full name</label>
+            <input id="auth-name" class="input" type="text" autocomplete="name" placeholder="Alex Rivera">
+          </div>
+          <div id="auth-title-wrap" class="field hidden">
+            <label for="auth-title">Studio role</label>
+            <input id="auth-title" class="input" type="text" placeholder="Product Designer">
+          </div>
+          <div class="field">
+            <label for="auth-email">Work email</label>
+            <input id="auth-email" class="input" type="email" autocomplete="email" required placeholder="you@studio.example">
+          </div>
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <input id="auth-password" class="input" type="password" autocomplete="current-password" required placeholder="Enter password">
+          </div>
+          <div id="auth-error" class="form-error hidden" role="alert"></div>
+          <button id="auth-submit" type="submit" class="btn btn-primary" style="width:100%;padding:10px 14px;">Sign In</button>
+        </form>
+
+        <div class="demo-box">
+          <div class="row-between">
+            <div>
+              <strong>Demo Studio Credentials</strong><br>
+              <span class="tabular" style="font-family:var(--font-mono);font-size:11.5px;">admin@tempodesk.demo</span><br>
+              <span class="tabular" style="font-family:var(--font-mono);font-size:11.5px;">StudioDemo2026!</span>
+            </div>
+            <button id="fill-demo-btn" type="button" class="btn btn-secondary btn-sm">Fill demo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Authenticated Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div id="sidebar-ws-name" class="brand-name">Northlight Studio</div>
+          <div class="brand-sub">TempoDesk Workspace</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main sections">
+        <div class="nav-group">
+          <div class="nav-group-label">Track</div>
+          <ul class="nav-list" id="nav-track"></ul>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Manage</div>
+          <ul class="nav-list" id="nav-manage"></ul>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Insights</div>
+          <ul class="nav-list" id="nav-insights"></ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div id="sidebar-user-avatar" class="avatar" aria-hidden="true">ML</div>
+          <div class="sidebar-user-meta">
+            <div id="sidebar-user-name" class="sidebar-user-name">Maya Lin</div>
+            <div id="sidebar-user-role" class="sidebar-user-role">Managing Partner</div>
+          </div>
+          <button id="logout-btn" class="btn-icon" type="button" title="Sign out" aria-label="Sign out"></button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="btn-icon mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar"></button>
+          <h1 id="page-title" class="topbar-title">Dashboard</h1>
+          <button id="search-trigger" class="search-trigger" type="button" aria-label="Open global search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Search studio...</span>
+            <kbd class="kbd-hint">⌘K</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <div id="topbar-timer-pill" class="timer-pill hidden" role="status" aria-live="off">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="topbar-timer-elapsed" class="tabular">00:00:00</span>
+            <span id="topbar-timer-task" class="timer-pill-task"></span>
+            <button id="topbar-timer-stop" class="timer-pill-stop" type="button" title="Stop and save timer" aria-label="Stop active timer">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="2" width="8" height="8" rx="1.5"/></svg>
+            </button>
+          </div>
+
+          <div class="dropdown-wrap">
+            <button id="quick-create-btn" class="btn btn-primary btn-sm" type="button" aria-haspopup="menu" aria-expanded="false">
+              <span>+ New</span>
+            </button>
+            <div id="quick-create-menu" class="dropdown-menu hidden" role="menu"></div>
+          </div>
+
+          <button id="theme-toggle" class="btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme"></button>
+        </div>
+      </header>
+
+      <main id="main-content" class="page-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Dock -->
+    <nav id="mobile-dock" class="mobile-dock" aria-label="Mobile quick navigation"></nav>
+  </div>
+
+  <!-- Reusable Accessible Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Modal</h2>
+        <button id="modal-close-btn" class="btn-icon" type="button" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Global Search Command Palette (⌘K / Ctrl+K) -->
+  <div id="cmd-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Global search">
+    <div class="modal-card cmd-card">
+      <input id="cmd-input" class="cmd-input" type="search" placeholder="Search projects, clients, team, entries, or jump to a page…" aria-label="Search workspace">
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/views-core.js"></script>
+  <script src="/js/views-ops.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
